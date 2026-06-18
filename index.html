@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Parts Breakdown</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>PC Parts Breakdown</h1>
+      <p>Learn what each PC part does and how it fits together.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <label for="part-select">Choose a part:</label>
+      <select id="part-select">
+        <option value="cpu">CPU</option>
+        <option value="gpu">GPU</option>
+        <option value="ram">RAM</option>
+        <option value="storage">Storage</option>
+        <option value="motherboard">Motherboard</option>
+        <option value="power-supply">Power Supply</option>
+        <option value="case">Case</option>
+        <option value="cooling">Cooling</option>
+      </select>
+    </section>
+
+    <section class="part-card" id="part-card">
+      <h2 id="part-title">CPU</h2>
+      <p id="part-description"></p>
+      <ul id="part-features"></ul>
+      <div class="example">
+        <h3>Example</h3>
+        <p id="part-example"></p>
+      </div>
+      <div class="conversions" id="storage-conversions" hidden>
+        <h3>Storage unit conversions</h3>
+        <ul id="conversion-list"></ul>
+      </div>
+    </section>
+    
+    <section class="specs">
+      <h2>Quick Specs & Conversions</h2>
+
+      <article class="spec">
+        <h3>RAM</h3>
+        <p>Common sizes: 8 GB, 16 GB, 32 GB. Example conversion: <strong>16 GB = 16 × 1024 = 16,384 MB</strong> (binary/GiB convention) = <strong>17,179,869,184 bytes</strong>.</p>
+        <div class="converter">
+          <label for="ram-value">Value:</label>
+          <input id="ram-value" type="number" min="0" value="16" />
+          <select id="ram-unit">
+            <option value="GB">GB</option>
+            <option value="MB">MB</option>
+            <option value="B">bytes</option>
+          </select>
+          <button id="ram-convert">Convert RAM</button>
+          <div id="ram-output" class="output"></div>
+        </div>
+      </article>
+
+      <article class="spec">
+        <h3>CPU</h3>
+        <p>Example CPU spec: 6 cores / 12 threads, base clock <strong>3.6 GHz</strong>, boost up to <strong>4.8 GHz</strong>. Conversions: <strong>3.6 GHz = 3600 MHz = 3,600,000,000 Hz</strong>.</p>
+        <div class="converter">
+          <label for="cpu-value">Frequency:</label>
+          <input id="cpu-value" type="number" min="0" step="0.001" value="3.6" />
+          <select id="cpu-unit">
+            <option value="GHz">GHz</option>
+            <option value="MHz">MHz</option>
+            <option value="Hz">Hz</option>
+          </select>
+          <button id="cpu-convert">Convert CPU</button>
+          <div id="cpu-output" class="output"></div>
+        </div>
+      </article>
+
+      <article class="spec">
+        <h3>Storage</h3>
+        <p>Common capacities: 256 GB, 512 GB, 1 TB. Example conversion: <strong>1 TB = 1024 GB = 1,048,576 MB</strong> (binary convention) = <strong>1,099,511,627,776 bytes</strong>.</p>
+        <div class="converter">
+          <label for="storage-value">Value:</label>
+          <input id="storage-value" type="number" min="0" value="1" />
+          <select id="storage-unit">
+            <option value="TB">TB</option>
+            <option value="GB">GB</option>
+            <option value="MB">MB</option>
+            <option value="B">bytes</option>
+          </select>
+          <button id="storage-convert">Convert Storage</button>
+          <div id="storage-output" class="output"></div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

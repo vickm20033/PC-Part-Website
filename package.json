@@ -1,0 +1,11 @@
+{
+  "name": "pc-parts-website",
+  "version": "1.0.0",
+  "description": "Static PC parts website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
